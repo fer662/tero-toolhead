@@ -11,7 +11,7 @@ Fusion CAD, its STL exports, and a small OpenFOAM CFD runner.
 | Folder | Contents |
 | --- | --- |
 | `cad/` | Native Fusion source, `toolhead.f3d`. |
-| `exports/stl/` | Shared ducts, plus `monolith/` and `voron/` core and clip sets. Manufacturing stock is enabled; threaded pilots are 2.4 mm. |
+| `exports/stl/` | Shared ducts, plus `monolith/` and `voron/` core and clip sets. See [Printing and machining](#printing-and-machining) before printing. |
 | `exports/cfd/` | Finished CFD boundary STLs for each duct variant. |
 | `scripts/` | STL export command, Fusion add-in and CFD command. |
 | `cfd/` | One container, mesh/solver settings, heatmap renderer, optional viewer and OpenFOAM dictionaries. |
@@ -19,6 +19,29 @@ Fusion CAD, its STL exports, and a small OpenFOAM CFD runner.
 | `config/` | Example resource limits to copy and configure locally. |
 | `docs/` | CFD assumptions, dependencies and adaptation guide. |
 | `images/` | CAD views and an example CFD airflow slice. |
+
+## Printing and machining
+
+**Mill the core and duct before assembly if you print the supplied STLs as-is.**
+The files in `exports/stl/` include 0.5 mm of extra material on these mating
+surfaces. Mill each surface back to the finished face shown in Fusion with
+its stock feature suppressed.
+
+| Part | Where to remove 0.5 mm | Fusion stock feature |
+| --- | --- | --- |
+| Monolith or Voron core | CHUBE hotend mounting face | `CHUBE 0.5 mm` |
+| Monolith or Voron core | Rear faces that mate with the MGN12 carriage | `MGN12 0.5 mm` |
+| Large- or small-inlet duct | Beacon mounting pads on the underside | `Beacon large inlet 0.5 mm` or `Beacon small inlet 0.5 mm` |
+
+The clips have no milling allowance. Tap the 2.4 mm threaded pilot holes for
+M3 hardware before assembly.
+
+For a PLA fit check without milling, open `cad/toolhead.f3d` in Fusion.
+Find the matching `MILLING STOCK` features marked `suppress for PLA` in the
+timeline. The Voron core's features also start with `VORON STUDY`. Suppress
+the stock features for the parts you want to print, then export those bodies
+directly with **Save as Mesh**. The repository exporter enables the stock
+features when it generates manufacturing STLs.
 
 ## Export STLs
 
